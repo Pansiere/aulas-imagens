@@ -16,12 +16,17 @@ As imagens são páginas HTML renderizadas com Playwright: fundo cinza-claro, ca
 
 ## Como gerar de novo
 
-O script de cada conjunto fica em `fonte/`, na mesma estrutura de pastas das imagens.
+O script de cada conjunto fica em `fonte/`, na mesma estrutura de pastas das imagens. O estilo comum (cores, cartões, celular e a renderização) está em `fonte/estilo.py`.
 
 ```bash
 pip install playwright pillow
-python3 fonte/senai-informatica-avancada/boas-vindas/gerar.py          # todas
-python3 fonte/senai-informatica-avancada/boas-vindas/gerar.py word     # só uma
+python3 fonte/senai-informatica-avancada/golpes-senhas-2fa/gerar.py           # todas do conjunto
+python3 fonte/senai-informatica-avancada/golpes-senhas-2fa/gerar.py senhas    # só uma
 ```
+
+| Conjunto | Artigo no Aulab |
+|---|---|
+| `senai-informatica-avancada/boas-vindas` | O que você vai aprender a fazer |
+| `senai-informatica-avancada/golpes-senhas-2fa` | Golpes, senhas e verificação em duas etapas |
 
 O script grava PNG e WebP em `saida/`, ao lado dele. Copie os `.webp` para a pasta do curso.
