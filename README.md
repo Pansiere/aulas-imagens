@@ -12,7 +12,7 @@ O Aulab mostra imagem colocada por link, em markdown. Imagem embutida no texto, 
 
 ## O estilo
 
-As imagens são páginas HTML renderizadas com Playwright: fundo cinza-claro, cartões brancos com sombra suave e cantos arredondados, fonte Inter, um rótulo em negrito embaixo de cada exemplo e, quando ajuda, uma linha curta em cinza. Os exemplos imitam trabalhos reais, com empresas, telefones e e-mails inventados. As imagens têm 1600 px de largura e vão em WebP.
+As imagens são páginas HTML renderizadas com Playwright: fundo cinza-claro, cartões brancos com sombra suave e cantos arredondados, fonte Inter, um rótulo em negrito embaixo de cada exemplo e, quando ajuda, uma linha curta em cinza. Os exemplos imitam trabalhos reais, com empresas, telefones e e-mails inventados. As imagens têm 1600 px de largura e vão em WebP, com uma cópia em PNG ao lado de cada uma. O Aulab usa o WebP; os Google Docs e Forms do Classroom usam o PNG.
 
 ## Como gerar de novo
 
@@ -30,4 +30,4 @@ python3 fonte/senai-informatica-avancada/golpes-senhas-2fa/gerar.py senhas    # 
 | `senai-informatica-avancada/golpes-senhas-2fa` | Golpes, senhas e verificação em duas etapas |
 | `senai-informatica-avancada/golpe-ou-nao` | Exercício "Golpe ou não?" (os sinais não vêm marcados: quem acha é a turma) |
 
-O script grava PNG e WebP em `saida/`, ao lado dele. Copie os `.webp` para a pasta do curso.
+O script grava PNG e WebP em `saida/`, ao lado dele. Copie os `.webp` e os `.png` para a pasta do curso.
