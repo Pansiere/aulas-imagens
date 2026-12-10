@@ -29,5 +29,6 @@ python3 fonte/senai-informatica-avancada/golpes-senhas-2fa/gerar.py senhas    # 
 | `senai-informatica-avancada/boas-vindas` | O que você vai aprender a fazer |
 | `senai-informatica-avancada/golpes-senhas-2fa` | Golpes, senhas e verificação em duas etapas |
 | `senai-informatica-avancada/golpe-ou-nao` | Exercício "Golpe ou não?" (os sinais não vêm marcados: quem acha é a turma) |
+| `senai-informatica-avancada/arquivos-pastas-nuvem` | Arquivos, pastas e a nuvem (aula teórica, mostrada no projetor) |
 
 O script grava PNG e WebP em `saida/`, ao lado dele. Copie os `.webp` e os `.png` para a pasta do curso.
