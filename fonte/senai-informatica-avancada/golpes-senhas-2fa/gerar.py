@@ -267,12 +267,224 @@ def caiu_html():
     return page(CAIU_CSS, fluxo + nota)
 
 
+# ---------------------------------------------------------------- peças dos exemplos de link e de arquivo
+NAV_CSS = """
+.nav{overflow:hidden}
+.nav .topo{display:flex;align-items:center;gap:14px;padding:16px 20px;background:#EEF2F6;border-bottom:1px solid #E2E8F0}
+.nav .bolas{display:flex;gap:7px}
+.nav .bolas i{width:13px;height:13px;border-radius:50%;background:#CBD5E1;display:block}
+.barra-end{flex:1;display:flex;align-items:center;gap:10px;background:#fff;border:2.5px solid #CBD5E1;border-radius:999px;padding:9px 18px;font-family:'Liberation Mono',monospace;font-weight:700;color:#111827;white-space:nowrap}
+.barra-end.boa{border-color:#16A34A}
+.barra-end.ruim{border-color:#DC2626}
+.okc{background:#DCFCE7;color:#15803D;border-radius:4px}
+.alc{background:#FEE2E2;color:#B91C1C;border-radius:4px}
+.mk{display:inline-flex;width:34px;height:34px;border-radius:50%;background:#DC2626;color:#fff;font-size:18px;font-weight:800;align-items:center;justify-content:center;font-style:normal;flex:none;font-family:'Inter',sans-serif}
+"""
+CADEADO_P = ('<svg width="20" height="24" viewBox="0 0 20 24" style="flex:none"><path d="M5 10 V7 a5 5 0 0 1 10 0 v3" '
+             'fill="none" stroke="#6B7280" stroke-width="2.6"/><rect x="2" y="10" width="16" height="12" rx="3" fill="#6B7280"/></svg>')
+ICONE_CONVERSA = """<svg width="44" height="44" viewBox="0 0 48 48"><path d="M8 10 h32 a4 4 0 0 1 4 4 v18 a4 4 0 0 1 -4 4 h-18 l-9 8 v-8 h-5 a4 4 0 0 1 -4 -4 v-18 a4 4 0 0 1 4 -4 z" fill="none" stroke="#16A34A" stroke-width="4" stroke-linejoin="round"/>
+<path d="M15 20 h18 M15 27 h11" stroke="#16A34A" stroke-width="4" stroke-linecap="round"/></svg>"""
+CURSOR = ('<svg width="34" height="40" viewBox="0 0 24 28"><path d="M4 2 L4 22 L9.5 17 L13.5 26 L17 24.5 L13 16 L20 16 Z" '
+          'fill="#111827" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>')
+FOLHA = ('<path d="M8 3 h29 l17 17 v49 a4 4 0 0 1 -4 4 h-42 a4 4 0 0 1 -4 -4 v-62 a4 4 0 0 1 4 -4 z" fill="#fff" '
+         'stroke="#CBD5E1" stroke-width="2.5" stroke-linejoin="round"/>'
+         '<path d="M37 3 v13 a4 4 0 0 0 4 4 h13" fill="#EEF2F6" stroke="#CBD5E1" stroke-width="2.5" stroke-linejoin="round"/>')
+
+
+def arq_zip(w=40):
+    h = round(w * 76 / 60)
+    return (f'<svg width="{w}" height="{h}" viewBox="0 0 60 76" style="flex:none">{FOLHA}'
+            '<rect x="1" y="40" width="46" height="21" rx="5" fill="#B45309"/>'
+            '<text x="24" y="55.5" font-family="Inter" font-size="13" font-weight="800" fill="#fff" text-anchor="middle">ZIP</text></svg>')
+
+
+def arq_atalho(w=40):
+    """Um arquivo com a setinha de atalho no canto."""
+    h = round(w * 76 / 60)
+    return (f'<svg width="{w}" height="{h}" viewBox="0 0 60 76" style="flex:none">{FOLHA}'
+            '<path d="M18 28 h22 M18 37 h22 M18 46 h14" stroke="#CBD5E1" stroke-width="3" stroke-linecap="round"/>'
+            '<rect x="2" y="48" width="24" height="24" rx="5" fill="#fff" stroke="#2563EB" stroke-width="2.5"/>'
+            '<path d="M9 66 q0 -9 10 -9 M14.5 52.5 l5 4.5 -5 4.5" fill="none" stroke="#2563EB" stroke-width="2.8" '
+            'stroke-linecap="round" stroke-linejoin="round"/></svg>')
+
+
+# ---------------------------------------------------------------- 6. endereço verdadeiro e endereço falso
+END_CSS = """
+.nav{width:708px}
+.barra-end{font-size:25px}
+.pag{padding:20px 22px 24px;background:#fff}
+.cabp{height:44px;border-radius:10px;background:#E5E7EB;display:flex;align-items:center;padding:0 14px;gap:12px}
+.cabp i{display:block;height:14px;border-radius:7px;background:#CBD5E1}
+.cabp .busca{flex:1;height:24px;border-radius:12px;background:#fff}
+.banner{height:92px;border-radius:12px;background:#F1F5F9;margin-top:14px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;color:#94A3B8;letter-spacing:1px}
+.prods{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+.prod{border:1.5px solid #E5E7EB;border-radius:12px;padding:10px}
+.prod .img{height:60px;border-radius:8px;background:#E5E7EB}
+.prod i{display:block;height:9px;border-radius:5px;background:#E5E7EB;margin-top:9px}
+.prod i.p{width:60%;background:#CBD5E1}
+.selo{display:inline-block;margin-top:24px;font-size:18px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;padding:6px 16px;border-radius:999px;color:#fff}
+.zoom{margin-top:14px;font-family:'Liberation Mono',monospace;font-size:38px;font-weight:700;color:#111827;white-space:nowrap}
+.zoom span{padding:0 3px}
+.expl{margin-top:6px;font-size:20px;color:#6B7280;text-align:center}
+"""
+
+
+def navegador_generico(endereco, classe):
+    prods = "".join('<div class="prod"><div class="img"></div><i></i><i class="p"></i></div>' for _ in range(4))
+    return ('<div class="card shadow nav"><div class="topo"><div class="bolas"><i></i><i></i><i></i></div>'
+            f'<div class="barra-end {classe}">{CADEADO_P}<span>{endereco}</span></div></div>'
+            '<div class="pag"><div class="cabp"><i style="width:92px"></i><div class="busca"></div>'
+            '<i style="width:48px"></i><i style="width:48px"></i></div>'
+            f'<div class="banner">OFERTAS DO DIA</div><div class="prods">{prods}</div></div></div>')
+
+
+def endereco_html():
+    real = navegador_generico('mercadol<span class="okc">i</span>vre.com.br', "boa")
+    falso = navegador_generico('mercadol<span class="alc">l</span>vre.com.br', "ruim")
+    esq = (f'<div class="item">{real}<span class="selo" style="background:#16A34A">Verdadeiro</span>'
+           '<div class="zoom">mercadol<span class="okc">i</span>vre.com.br</div>'
+           '<div class="expl">o endereço oficial da loja</div></div>')
+    dir_ = (f'<div class="item">{falso}<span class="selo" style="background:#DC2626">Falso</span>'
+            '<div class="zoom">mercadol<span class="alc">l</span>vre.com.br</div>'
+            '<div class="expl">um “l” no lugar do “i”</div></div>')
+    nota = ('<div class="nota" style="font-size:22px">A página é <b>igual</b>, e as duas têm cadeado. '
+            'O que muda é <b>uma letra do endereço</b>.</div>')
+    return page(NAV_CSS + END_CSS, f'<div class="row">{esq}{dir_}</div>{nota}')
+
+
+# ---------------------------------------------------------------- 7. loja falsa com endereço estranho
+LOJA2_CSS = """
+.cena{display:flex;gap:44px;justify-content:center;align-items:stretch}
+.nav{width:900px}
+.barra-end{font-size:20px;justify-content:space-between}
+.lj{padding:22px 26px 26px;background:#fff}
+.cabl{display:flex;align-items:center;justify-content:space-between;background:#111827;color:#fff;border-radius:12px;padding:13px 20px;font-size:21px;font-weight:800;letter-spacing:.6px}
+.cabl span{font-size:15.5px;font-weight:600;color:#D1D5DB;letter-spacing:0}
+.corpo{display:flex;gap:28px;margin-top:20px}
+.fotop{width:300px;height:348px;border-radius:14px;background:#EEF2F6;display:flex;align-items:center;justify-content:center;position:relative;flex:none}
+.fotop .ap{width:118px;height:232px;border-radius:22px;background:#111827;border:7px solid #374151}
+.menos{position:absolute;top:14px;left:14px;background:#DC2626;color:#fff;font-weight:900;font-size:27px;border-radius:10px;padding:4px 12px}
+.inf{flex:1}
+.nomep{font-size:28px;font-weight:800;color:#111827;line-height:1.2}
+.dep{font-size:20px;color:#9CA3AF;text-decoration:line-through;margin-top:12px}
+.porl{display:flex;align-items:center;gap:12px}
+.por{font-size:52px;font-weight:900;color:#DC2626;letter-spacing:-1px;line-height:1.1;white-space:nowrap}
+.lin2{display:flex;align-items:center;gap:12px;margin-top:13px}
+.crono{background:#FEF3C7;color:#92400E;font-weight:800;font-size:19px;border-radius:10px;padding:8px 14px;white-space:nowrap}
+.rest{font-size:17.5px;color:#B91C1C;font-weight:700;margin-top:7px}
+.pix2{font-size:18.5px;font-weight:700;color:#111827;border:2px solid #111827;border-radius:10px;padding:6px 13px;white-space:nowrap}
+.bt2{margin-top:15px;background:#16A34A;color:#fff;font-weight:800;font-size:21px;text-align:center;border-radius:12px;padding:12px}
+.sinais2{width:516px;display:flex;flex-direction:column;gap:18px;justify-content:center}
+.sn{display:flex;gap:16px;align-items:flex-start;padding:20px 22px}
+.sn .t{font-size:23px;font-weight:800;color:#111827}
+.sn .s{font-size:18px;color:#4B5563;margin-top:4px;line-height:1.35}
+"""
+
+SINAIS_LOJA = [
+    ("Endereço estranho", "Comprido, com palavras como “oficial” e “oferta”. Não é o de nenhuma loja que você conhece."),
+    ("Desconto impossível", "Um celular de R$ 2.499,00 por R$ 249,90."),
+    ("Pressa", "Cronômetro e poucas unidades, para você não parar para pensar."),
+    ("Só aceita Pix", "O dinheiro sai na hora, e a loja some."),
+]
+
+
+def loja_falsa_html():
+    nav = (
+        '<div class="card shadow nav"><div class="topo"><div class="bolas"><i></i><i></i><i></i></div>'
+        '<div class="barra-end ruim"><span>oferta-relampago-90off.loja-oficial-br.exemplo/celular</span>'
+        '<i class="mk">1</i></div></div>'
+        '<div class="lj"><div class="cabl">LOJA OFICIAL DE OFERTAS<span>Frete grátis para todo o Brasil</span></div>'
+        '<div class="corpo"><div class="fotop"><div class="menos">-90%</div><div class="ap"></div></div>'
+        '<div class="inf"><div class="nomep">Celular 256 GB, lacrado</div>'
+        '<div class="dep">De R$ 2.499,00</div>'
+        '<div class="porl"><div class="por">R$ 249,90</div><i class="mk">2</i></div>'
+        '<div class="lin2"><div class="crono">Oferta acaba em 09:58</div><i class="mk">3</i></div>'
+        '<div class="rest">Restam só 2 unidades!</div>'
+        '<div class="lin2"><div class="pix2">Pagamento só no Pix</div><i class="mk">4</i></div>'
+        '<div class="bt2">Comprar agora</div></div></div></div></div>')
+    sinais = "".join(
+        f'<div class="card shadow sn"><i class="mk">{i}</i><div><div class="t">{t}</div><div class="s">{d}</div></div></div>'
+        for i, (t, d) in enumerate(SINAIS_LOJA, start=1))
+    return page(NAV_CSS + LOJA2_CSS, f'<div class="cena">{nav}<div class="sinais2">{sinais}</div></div>')
+
+
+# ---------------------------------------------------------------- 8. o "comprovante" que é um programa
+PROG_CSS = """
+.passos4{display:flex;align-items:stretch;justify-content:center;gap:8px}
+.p4{width:322px;padding:20px 20px 22px;display:flex;flex-direction:column}
+.p4 .topo{display:flex;align-items:center;gap:12px}
+.p4 .n{width:40px;height:40px;border-radius:50%;background:#111827;color:#fff;font-weight:800;font-size:20px;display:flex;align-items:center;justify-content:center;flex:none}
+.p4 .tt{font-size:24px;font-weight:800;color:#111827}
+.vis4{height:240px;margin-top:16px;border-radius:14px;background:#EEF2F6;padding:14px;display:flex;flex-direction:column;justify-content:center}
+.p4 .tx{margin-top:16px;font-size:18.5px;color:#4B5563;line-height:1.4}
+.p4 .tx b{color:#111827}
+.sep{display:flex;align-items:center}
+.ctt{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.ctt .av{width:40px;height:40px;border-radius:50%;background:#DCFCE7;color:#15803D;font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center;flex:none}
+.ctt .nm{font-size:17px;font-weight:700;color:#111827}
+.ctt .st{font-size:13.5px;color:#6B7280}
+.bol{background:#fff;border-radius:16px 16px 16px 4px;padding:11px 13px;font-size:16.5px;line-height:1.4;color:#111827;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.anx{display:flex;align-items:center;gap:10px;background:#fff;border-radius:12px;padding:8px 12px;margin-top:8px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.anx span{font-family:'Liberation Mono',monospace;font-size:14.5px;color:#111827;white-space:nowrap}
+.jz{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.jz .tb{background:#E5E7EB;font-size:13.5px;font-weight:700;color:#374151;padding:9px 12px;font-family:'Liberation Mono',monospace;white-space:nowrap}
+.jz .col,.jz .lin{display:grid;grid-template-columns:1fr 78px;align-items:center;padding:9px 12px}
+.jz .col{font-size:13.5px;color:#6B7280;font-weight:700;padding-bottom:2px}
+.jz .lin{padding-bottom:16px;font-size:16px;color:#111827}
+.jz .nmz{display:flex;align-items:center;gap:8px;font-family:'Liberation Mono',monospace;font-size:14.5px;white-space:nowrap}
+.clq{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px}
+.clq .cur{position:absolute;left:54%;top:52px}
+.clq .fn2{font-family:'Liberation Mono',monospace;font-size:14px;color:#111827}
+.roda{margin-top:12px;background:#111827;color:#fff;font-size:15.5px;font-weight:700;border-radius:999px;padding:8px 16px;display:flex;align-items:center;gap:9px}
+.roda i{width:10px;height:10px;border-radius:50%;background:#F87171;display:block}
+.dano{display:flex;align-items:center;gap:12px;background:#fff;border-radius:12px;padding:9px 12px;font-size:16px;font-weight:600;color:#111827;line-height:1.25;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.dano + .dano{margin-top:9px}
+.dano .ic{width:42px;height:42px;border-radius:10px;background:#EEF2F6;display:flex;align-items:center;justify-content:center;flex:none}
+.dano .ic svg{width:28px;height:28px}
+"""
+
+
+def programa_html():
+    v1 = ('<div class="ctt"><div class="av">C</div><div><div class="nm">Carlos</div>'
+          '<div class="st">contato conhecido</div></div></div>'
+          '<div class="bol">Oi! Segue o comprovante. Só abre no <span class="alerta">computador</span></div>'
+          f'<div class="anx">{arq_zip(30)}<span>COMPROVANTE_4821<span class="alerta">.zip</span></span></div>')
+    v2 = ('<div class="jz"><div class="tb">COMPROVANTE_4821.zip</div>'
+          '<div class="col"><span>Nome</span><span>Tipo</span></div>'
+          f'<div class="lin"><div class="nmz">{arq_atalho(30)}COMPROVANTE</div>'
+          '<div><span class="alerta">Atalho</span></div></div></div>')
+    v3 = (f'<div class="clq">{arq_atalho(74)}<div class="cur">{CURSOR}</div>'
+          '<span class="fn2">COMPROVANTE</span>'
+          '<div class="roda"><i></i>programa rodando</div></div>')
+    v4 = (f'<div class="dano"><div class="ic">{ICONE_CHAVES}</div>Copia as senhas que você digita</div>'
+          f'<div class="dano"><div class="ic">{ICONE_BANCO}</div>Espiona o acesso ao banco</div>'
+          f'<div class="dano"><div class="ic">{ICONE_CONVERSA}</div>Manda o arquivo para os seus contatos</div>')
+    passos = [
+        ("A mensagem", v1, "Vem de um <b>contato conhecido</b>, que já caiu no golpe."),
+        ("O arquivo", v2, "Dentro do zip <b>não tem comprovante</b>. Tem um atalho, que manda o computador rodar um programa."),
+        ("O clique", v3, "Você dá dois cliques e parece que nada acontece. Mas <b>o programa começou a rodar</b>."),
+        ("O estrago", v4, "Tudo <b>escondido</b>, sem você perceber."),
+    ]
+    partes = []
+    for i, (t, v, tx) in enumerate(passos, start=1):
+        partes.append(f'<div class="card shadow p4"><div class="topo"><div class="n">{i}</div><div class="tt">{t}</div></div>'
+                      f'<div class="vis4">{v}</div><div class="tx">{tx}</div></div>')
+    seta = ('<div class="sep"><svg width="40" height="40" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" '
+            'stroke="#9CA3AF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>')
+    nota = ('<div class="nota" style="font-size:22px">Comprovante de verdade é PDF ou imagem e <b>abre no celular</b>. '
+            'Se pedem para abrir no computador, desconfie.</div>')
+    return page(PROG_CSS, f'<div class="passos4">{seta.join(partes)}</div>{nota}')
+
+
 PAGINAS = {
     "sinais-de-alerta": sinais_html,
     "golpes-comuns": golpes_html,
     "senhas": senhas_html,
     "duas-etapas-whatsapp": duas_html,
     "caiu-num-golpe": caiu_html,
+    "endereco-verdadeiro-e-falso": endereco_html,
+    "loja-falsa": loja_falsa_html,
+    "programa-disfarcado": programa_html,
 }
 
 if __name__ == "__main__":
