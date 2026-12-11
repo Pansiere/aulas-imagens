@@ -259,7 +259,7 @@ def bloco(ext, nome, tag, classe_tag="", apagado=False):
 
 def salvar_html():
     salvar = (
-        f'<div class="card shadow cartao sv"><div class="cab"><div class="ct">Salvar</div>{teclas(("Ctrl", "S"))}</div>'
+        f'<div class="card shadow cartao sv"><div class="cab"><div class="ct">Salvar</div>{teclas(("Ctrl", "B"))}</div>'
         f'<div class="cena">{bloco("docx", "curriculo.docx", "versão anterior", "verm", apagado=True)}'
         f'{seta(64, "#2563EB")}'
         f'{bloco("docx", "curriculo.docx", "com as mudanças", "verde")}</div>'
