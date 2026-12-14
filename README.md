@@ -31,6 +31,7 @@ python3 fonte/senai-informatica-avancada/golpes-senhas-2fa/gerar.py senhas    # 
 | `senai-informatica-avancada/golpe-ou-nao` | Exercício "Golpe ou não?" (os sinais não vêm marcados: quem acha é a turma) |
 | `senai-informatica-avancada/arquivos-pastas-nuvem` | Arquivos, pastas e a nuvem (aula teórica, mostrada no projetor) |
 | `senai-informatica-avancada/oficio-no-word` | Prática "Ofício no Word": o modelo com as partes, os botões, os alinhamentos e salvar em PDF |
+| `senai-informatica-avancada/formatacao-de-texto-e-paragrafo` | Formatação de texto e de parágrafo (os alinhamentos e o salvar em PDF vêm do conjunto oficio-no-word) |
 | `senai-informatica-avancada/conhecendo-o-word` | Conhecendo o Word (ilustrações da tela do Word em português, não prints; desenhadas em SVG e renderizadas com `cairosvg`, sem navegador) |
 
 O script grava PNG e WebP em `saida/`, ao lado dele. Copie os `.webp` e os `.png` para a pasta do curso.
