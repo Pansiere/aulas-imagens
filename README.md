@@ -34,6 +34,7 @@ python3 fonte/senai-informatica-avancada/golpes-senhas-2fa/gerar.py senhas    # 
 | `senai-informatica-avancada/formatacao-de-texto-e-paragrafo` | Formatação de texto e de parágrafo (os alinhamentos e o salvar em PDF vêm do conjunto oficio-no-word) |
 | `senai-informatica-avancada/estilos-e-sumario` | Estilos de título e sumário, e o relatório da padaria (copiar e colar, estilos, Painel de Navegação, quebra de página, sumário) |
 | `senai-informatica-avancada/cabecalho-e-rodape` | Cabeçalho, rodapé e número de página no relatório da padaria (inclui Primeira Página Diferente) |
+| `senai-informatica-avancada/tabelas` | Tabelas no Word e a tabela de preços da padaria (linha, coluna e célula, inserir, Tab, pôr e tirar linhas e colunas, largura, estilos de tabela) |
 | `senai-informatica-avancada/conhecendo-o-word` | Conhecendo o Word (ilustrações da tela do Word em português, não prints; desenhadas em SVG e renderizadas com `cairosvg`, sem navegador) |
 
 O script grava PNG e WebP em `saida/`, ao lado dele. Copie os `.webp` e os `.png` para a pasta do curso.
