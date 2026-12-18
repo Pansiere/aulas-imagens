@@ -35,7 +35,7 @@ python3 fonte/senai-informatica-avancada/golpes-senhas-2fa/gerar.py senhas    # 
 | `senai-informatica-avancada/estilos-e-sumario` | Estilos de título e sumário, e o relatório da padaria (copiar e colar, estilos, Painel de Navegação, quebra de página, sumário) |
 | `senai-informatica-avancada/cabecalho-e-rodape` | Cabeçalho, rodapé e número de página no relatório da padaria (inclui Primeira Página Diferente) |
 | `senai-informatica-avancada/tabelas` | Tabelas no Word e a tabela de preços da padaria (linha, coluna e célula, inserir, Tab, pôr e tirar linhas e colunas, largura, estilos de tabela) |
-| `senai-informatica-avancada/ia-relatorio` | Relatório com a ajuda da IA, numa janela de IA sem marca (as três regras, o pedido, o que a IA inventou, colar no Word e pedir ajustes) |
+| `senai-informatica-avancada/ia-relatorio` | Relatório com a ajuda da IA, numa janela de IA sem marca: as três regras, planejar no chat, pedir o arquivo do Word pronto, abrir no Modo de Exibição Protegido, conferir títulos, números e sumário, e pedir ajustes com um arquivo novo |
 | `senai-informatica-avancada/conhecendo-o-powerpoint` | Conhecendo o PowerPoint e o perfil profissional de exemplo (a tela, slide novo e layout, temas, texto curto, imagens e ícones) |
 | `senai-informatica-avancada/conhecendo-o-word` | Conhecendo o Word (ilustrações da tela do Word em português, não prints; desenhadas em SVG e renderizadas com `cairosvg`, sem navegador) |
 
