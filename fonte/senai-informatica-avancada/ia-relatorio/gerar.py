@@ -329,6 +329,51 @@ def ajustes_html():
     return page(IA_CSS, f'<div class="cena">{c}</div>' + es.legenda(AJ_LEG, 2, largura=1000))
 
 
+# ---------------------------------------------------------------- 8. o relatório conferido
+_spec_cr = importlib.util.spec_from_file_location("cr", AQUI.parent / "cabecalho-e-rodape" / "gerar.py")
+cr = importlib.util.module_from_spec(_spec_cr)
+_spec_cr.loader.exec_module(cr)
+
+FINAL_LEG = [
+    ("Página 1", "o nome com o estilo Título e o sumário automático, sem cabeçalho e sem número"),
+    ("Cabeçalho", "Padaria Pão Quente, da página 2 em diante"),
+    ("Equipe com Título 1", "agora aparece no Painel de Navegação e no sumário"),
+    ("Tabela", "com estilo de tabela e os preços conferidos, um por um"),
+    ("Número da página", "no meio, embaixo"),
+]
+
+
+def final_html():
+    def parte(nome, nivel, texto, badge=None, primeira=False):
+        cls = "d-h1" if nivel == 1 else "d-h2"
+        est = ' style="margin-top:0"' if primeira else ""
+        b = bd(badge, "left:-62px;top:-7px") if badge else ""
+        return f'<div class="{cls}"{est}>{b}{nome}</div>' + (f'<div class="d-p">{texto}</div>' if texto else "")
+    tabela = ('<div style="position:relative">' + bd(4, "left:-62px;top:6px") +
+              '<table class="tab" style="width:270px;font-size:12.5px"><tr><th>Produto</th><th>Preço</th></tr>'
+              '<tr><td>Pão francês (kg)</td><td>R$&nbsp;16,90</td></tr><tr><td>Pão de queijo (kg)</td><td>R$&nbsp;39,90</td></tr>'
+              '<tr><td>Bolo de cenoura</td><td>R$&nbsp;25,00</td></tr><tr><td>Sonho</td><td>R$&nbsp;6,50</td></tr>'
+              '<tr><td>Pudim (fatia)</td><td>R$&nbsp;8,00</td></tr></table></div>')
+    texto2 = (parte("Vendas", 1, "Em 2026, a padaria vendeu mais em dezembro e em julho, com as encomendas de panetone "
+                                  "e de bolos.", primeira=True)
+              + parte("Produtos mais vendidos", 1, "")
+              + parte("Pães", 2, "O pão francês é o campeão, seguido do pão de queijo e do pão de forma da casa.")
+              + parte("Doces e bolos", 2, "O bolo de cenoura com chocolate foi o mais pedido. Na vitrine, o sonho e o pudim.")
+              + tabela
+              + parte("Equipe", 1, "Oito funcionários: quatro na produção, três no balcão e a gerente.", badge=3)
+              + parte("Planos para 2027", 1, "Abrir aos domingos à tarde, colocar mesas na calçada e receber encomendas "
+                                            "pelo WhatsApp."))
+    p1 = f'<div>{cr.pagina(cr.p1_html(), cab="", rod="", altura=860)}<div class="cap">Página 1</div></div>'
+    p1 = p1.replace('<div class="d-nome">', f'{bd(1, "right:-19px;top:-19px")}<div class="d-nome">', 1)
+    cab2 = bd(2, "left:18px;top:24px") + f'<span>{cr.CAB_TEXTO}</span>'
+    rod2 = '<span style="position:relative">2' + bd(5, "left:26px;top:-10px") + '</span>'
+    p2 = f'<div>{cr.pagina(texto2, cab=cab2, rod=rod2, altura=860)}<div class="cap">Página 2</div></div>'
+    leg = "".join(
+        f'<div class="li"><span class="bd">{i}</span><div><div class="t">{t}</div><div class="s">{s}</div></div></div>'
+        for i, (t, s) in enumerate(FINAL_LEG, start=1))
+    return page(IA_CSS + cr.CR_CSS, f'<div class="cena">{p1}{p2}<div class="card shadow leg1">{leg}</div></div>')
+
+
 PAGINAS = {
     "tres-regras": regras_html,
     "planejar": planejar_html,
@@ -337,6 +382,7 @@ PAGINAS = {
     "conferir-titulos": conferir_html,
     "conferir-sumario": conferir_sumario_html,
     "pedir-ajustes-arquivo": ajustes_html,
+    "relatorio-conferido": final_html,
 }
 
 if __name__ == "__main__":
