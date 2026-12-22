@@ -38,6 +38,7 @@ python3 fonte/senai-informatica-avancada/golpes-senhas-2fa/gerar.py senhas    # 
 | `senai-informatica-avancada/ia-relatorio` | Relatório com a ajuda da IA, numa janela de IA sem marca: as três regras, planejar no chat, pedir o arquivo do Word pronto, abrir no Modo de Exibição Protegido, conferir títulos, números e sumário, pedir ajustes com um arquivo novo e o relatório conferido |
 | `senai-informatica-avancada/conhecendo-o-powerpoint` | Conhecendo o PowerPoint e o perfil profissional de exemplo (a tela, slide novo e layout, temas, texto curto, imagens e ícones) |
 | `senai-informatica-avancada/transicoes-e-apresentacao` | Transições, animações, anotações, apresentar na tela inteira, Modo de Exibição do Apresentador, salvar em PDF e o perfil da prática com os efeitos |
+| `senai-informatica-avancada/ia-apresentacao` | Apresentação com a ajuda da IA, numa janela de IA sem marca: planejar os slides no chat, pedir o arquivo do PowerPoint pronto, abrir no Modo de Exibição Protegido, conferir transição, informações e anotações, e a apresentação conferida |
 | `senai-informatica-avancada/conhecendo-o-word` | Conhecendo o Word (ilustrações da tela do Word em português, não prints; desenhadas em SVG e renderizadas com `cairosvg`, sem navegador) |
 
 O script grava PNG e WebP em `saida/`, ao lado dele. Copie os `.webp` e os `.png` para a pasta do curso.
